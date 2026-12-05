@@ -42,5 +42,5 @@ EOF
 
 unset RUNNER_UUID RUNNER_TOKEN
 
-node -e "require('http').createServer((_, r) => r.end('ok')).listen(process.env.PORT || 8080)" &
+node -e "require('http').createServer((_, r) => r.end('ok')).listen(process.env.PORT || 3000, '0.0.0.0')" &
 exec forgejo-runner daemon -c "$CONFIG"
