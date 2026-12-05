@@ -42,5 +42,6 @@ EOF
 
 unset RUNNER_UUID RUNNER_TOKEN
 
-node -e "require('http').createServer((_, r) => r.end('ok')).listen(process.env.PORT || 3000, '0.0.0.0')" &
-exec forgejo-runner daemon -c "$CONFIG"
+forgejo-runner daemon -c "$CONFIG" &
+exec node -e "require('http').createServer((_, r) => r.end('ok')).listen(process.env.PORT || 3000, '0.0.0.0', () => console.log('Healthcheck listening on', process.env.PORT || 3000))"
+
